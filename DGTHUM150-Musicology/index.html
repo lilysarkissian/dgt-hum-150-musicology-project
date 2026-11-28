@@ -3,69 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Project Title</title>
+  <title>80s Music Trends: A Digital Musicology Project</title>
+  <meta name="description" content="A digital musicology project analyzing audio features of popular 1980s songs.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header>
-    <h1>Your Project Title</h1>
-    <p class="subtitle">Your Name · Course Name · November 2026</p>
-    <nav>
-      <a href="#intro">Introduction</a>
-      <a href="#data">The Data</a>
-      <a href="#analysis">Analysis</a>
-      <a href="#conclusion">Conclusion</a>
-      <a href="#sources">Sources</a>
-    </nav>
-  </header>
+<!--
+  HOW TO USE THIS PAGE
+  Every chart has a gray "coming soon" box. When a chart file is ready and uploaded to the
+  charts/ or images/ folder:
+    1. Delete the <div class="placeholder"> line for that chart.
+    2. Un-comment the <iframe> or <img> line under it (delete the "<!--" before it and the "-->" after it).
+    3. Write your discussion in the paragraph below it.
+  Anything in [square brackets] is for you to replace.
+-->
 
-  <main>
+<header>
+  <h1>80s Music Trends</h1>
+  <p class="subtitle">A digital musicology project · [Your Name] · [Course Name] · November 2026</p>
+  <nav aria-label="Sections">
+    <a href="#intro">Introduction</a>
+    <a href="#data">The Data</a>
+    <a href="#artists">Artists</a>
+    <a href="#sound">The Sound</a>
+    <a href="#meter">Time Signatures</a>
+    <a href="#titles">Titles</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
 
-    <section id="intro">
-      <h2>Introduction</h2>
-      <p>Describe your project and the questions it asks.</p>
-    </section>
+<main id="main">
 
-    <section id="data">
-      <h2>The Data</h2>
-      <p>Where the dataset came from, what it contains, how many rows,
-         what each column means, and any cleaning you did.</p>
-    </section>
+  <section id="intro">
+    <h2>Introduction</h2>
+    <p>[Describe the project in 3-4 sentences: what the dataset is, what you wanted to find out,
+       and why it matters for the study of 1980s popular music.]</p>
+    <div class="callout">
+      <strong>Questions this project asks</strong>
+      <ol>
+        <li>Which artists dominate this collection of 1980s songs?</li>
+        <li>What did the typical 1980s hit sound like, and how did that change across the decade?</li>
+        <li>How uniform was the rhythmic structure of these songs?</li>
+        <li>What words show up most in song titles?</li>
+      </ol>
+      <p class="note">[Edit these to match your final questions.]</p>
+    </div>
+  </section>
 
-    <section id="analysis">
-      <h2>Analysis</h2>
+  <section id="data">
+    <h2>The Data</h2>
+    <p>The dataset contains about 1,000 songs from 1980 to 1989, roughly 100 per year, with audio
+       features that Spotify estimates algorithmically (such as energy, danceability, and valence).
+       [Add: where the dataset came from, who compiled it, and how "classic" or "popular" was decided.]</p>
+    <h3>Cleaning and counting choices</h3>
+    <ul>
+      <li>Artist names that differed only in capitalization or spelling ("&amp;" vs. "and") were merged.</li>
+      <li>Songs listed in two different years are counted once per year unless stated otherwise.</li>
+      <li>Collaborations (for example, two artists credited together) are counted as their own act.</li>
+      <li>[Add anything else you changed or removed.]</li>
+    </ul>
+    <h3>Limitations</h3>
+    <p>Spotify’s audio features are estimates, not measurements, and the dataset reflects someone’s
+       selection of what counts as a 1980s “classic.” [Add your own caveats.]</p>
+  </section>
 
-      <h3>1. Question One Here</h3>
-      <figure>
-        <img src="images/chart1-tempo-by-year.png"
-             alt="Line chart showing average tempo rising from 1960 to 2020.">
-        <figcaption>Figure 1. Average tempo by year.</figcaption>
-      </figure>
-      <p>Explain what the chart shows, what pattern you notice, and what
-         might explain it.</p>
+  <section id="artists">
+    <h2>Who Appears Most Often?</h2>
+    <p class="lead">[One-sentence takeaway, for example: "A few stars dominate, but most artists appear only once."]</p>
 
-      <h3>2. Question Two Here (interactive example)</h3>
-      <iframe src="charts/chart2.html" title="Interactive chart of ..."
-              width="100%" height="500" style="border:0;"></iframe>
-      <p>Your discussion of this chart.</p>
-    </section>
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: top 15 artists by number of songs</div>
+      <!-- <iframe src="charts/chart-top-artists.html" title="Bar chart of the 15 artists with the most songs in the dataset" loading="lazy" width="100%" height="560"></iframe> -->
+      <figcaption>Figure 1. The 15 artists with the most songs in the dataset.</figcaption>
+    </figure>
 
-    <section id="conclusion">
-      <h2>Conclusion</h2>
-      <p>What the charts show together, limitations, and ideas for further work.</p>
-    </section>
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: how concentrated the dataset is</div>
+      <!-- <iframe src="charts/chart-artist-distribution.html" title="Bar chart of how many artists appear once, twice, or many times" loading="lazy" width="100%" height="450"></iframe> -->
+      <figcaption>Figure 2. How many artists appear once, twice, or many times.</figcaption>
+    </figure>
 
-    <section id="sources">
-      <h2>Sources</h2>
-      <p>Dataset citation, tools used (Python, pandas, Plotly), and readings.</p>
-    </section>
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: when each top artist appeared</div>
+      <!-- <iframe src="charts/chart-top-artists-by-year.html" title="Heatmap of songs per year for the top artists" loading="lazy" width="100%" height="560"></iframe> -->
+      <figcaption>Figure 3. Songs per year for the top artists.</figcaption>
+    </figure>
 
-  </main>
+    <p>[Discussion: who leads, what those artists have in common, and what the long tail of
+       one-song artists suggests. Say "appears most often," not "was most successful."]</p>
+  </section>
 
-  <footer>
-    <p>Created by Your Name, for [Professor's name]'s [course].</p>
-  </footer>
+  <section id="sound">
+    <h2>The Sound of the Decade</h2>
+    <p class="lead">[One-sentence takeaway about how the sound of these songs looks overall and over time.]</p>
+
+    <h3>Trends by year</h3>
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: average energy, danceability, and other features by year</div>
+      <!-- <iframe src="charts/chart-feature-averages.html" title="Line chart of average audio features by year" loading="lazy" width="100%" height="520"></iframe> -->
+      <figcaption>Figure 4. Average audio features by year.</figcaption>
+    </figure>
+
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: average loudness by year</div>
+      <!-- <iframe src="charts/chart-loudness-by-year.html" title="Line chart of average loudness by year" loading="lazy" width="100%" height="450"></iframe> -->
+      <figcaption>Figure 5. Average loudness (in decibels) by year.</figcaption>
+    </figure>
+    <p>[Discussion: describe each trend, then connect it to history, such as synthesizers, drum machines,
+       MTV, or changes in production. Use "is associated with," not "caused."]</p>
+
+    <h3>Which features move together?</h3>
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: correlation heatmap</div>
+      <!-- <iframe src="charts/chart-correlation-heatmap.html" title="Heatmap of correlations between audio features" loading="lazy" width="100%" height="740"></iframe> -->
+      <figcaption>Figure 6. Correlations between audio features.</figcaption>
+    </figure>
+    <p>[Discussion: strongest pairs, and the caution that some features are partly built from others.]</p>
+
+    <h3>Audio fingerprints</h3>
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: overall radar chart</div>
+      <!-- <iframe src="charts/chart-radar-overall.html" title="Radar chart of the average audio fingerprint of 1980s songs" loading="lazy" width="100%" height="700"></iframe> -->
+      <figcaption>Figure 7. The average audio fingerprint of 1980s songs.</figcaption>
+    </figure>
+
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: early vs. late 1980s radar chart</div>
+      <!-- <iframe src="charts/chart-radar-early-late.html" title="Radar chart comparing 1980 to 1984 with 1985 to 1989" loading="lazy" width="100%" height="700"></iframe> -->
+      <figcaption>Figure 8. Audio fingerprints of 1980–84 and 1985–89.</figcaption>
+    </figure>
+
+    <h3>Compare any two years or artists</h3>
+    <p>Use the menus to choose two years or two of the top 15 artists and compare their audio fingerprints.</p>
+    <figure class="chart">
+      <div class="placeholder">Interactive tool coming soon</div>
+      <!-- <iframe src="charts/compare-fingerprints.html" title="Interactive comparison of audio fingerprints for two years or two artists" loading="lazy" width="100%" height="1000"></iframe> -->
+      <figcaption>Figure 9. Interactive audio fingerprint comparison.</figcaption>
+    </figure>
+    <p>[Discussion: what stands out when you compare years or artists, and how large the differences are.]</p>
+  </section>
+
+  <section id="meter">
+    <h2>Time Signatures</h2>
+    <p class="lead">Nearly every song in the dataset (about 96%) is labeled as 4/4.</p>
+
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: time signature counts</div>
+      <!-- <iframe src="charts/chart-time-signatures.html" title="Bar chart of time signatures in the dataset" loading="lazy" width="100%" height="400"></iframe> -->
+      <figcaption>Figure 10. Time signatures as estimated by Spotify.</figcaption>
+    </figure>
+
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: the exceptions</div>
+      <!-- <iframe src="charts/chart-time-signatures-exceptions.html" title="Bar chart of songs not in 4/4" loading="lazy" width="100%" height="450"></iframe> -->
+      <figcaption>Figure 11. Songs not labeled 4/4.</figcaption>
+    </figure>
+    <p>[Discussion: why 4/4 dominates popular music, what the 3/4 songs tend to be, and the caveat that
+       these labels are algorithmic estimates.]</p>
+
+    <h3>Listening to the anomalies</h3>
+    <p>Spotify labeled six songs as 1 or 5. Press play and count along: does each song feel like
+       a steady four, or does something else happen? [Replace with what you hear.]</p>
+    <ul class="listen">
+      <li>
+        <h4>“Brass in Pocket (I’m Special),” The Pretenders (1980), labeled 1</h4>
+        <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: Brass in Pocket"></iframe> -->
+        <a href="https://open.spotify.com/search/Brass%20In%20Pocket%20Pretenders">Find on Spotify</a>
+      </li>
+      <li>
+        <h4>“Personally,” Karla Bonoff (1982), labeled 5</h4>
+        <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: Personally"></iframe> -->
+        <a href="https://open.spotify.com/search/Personally%20Karla%20Bonoff">Find on Spotify</a>
+      </li>
+      <li>
+        <h4>“Affair of the Heart,” Rick Springfield (1983), labeled 5</h4>
+        <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: Affair of the Heart"></iframe> -->
+        <a href="https://open.spotify.com/search/Affair%20Of%20The%20Heart%20Rick%20Springfield">Find on Spotify</a>
+      </li>
+      <li>
+        <h4>“Desert Moon,” Dennis DeYoung (1984), labeled 1</h4>
+        <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: Desert Moon"></iframe> -->
+        <a href="https://open.spotify.com/search/Desert%20Moon%20Dennis%20DeYoung">Find on Spotify</a>
+      </li>
+      <li>
+        <h4>“I Miss You,” Klymaxx (1986), labeled 5</h4>
+        <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: I Miss You"></iframe> -->
+        <a href="https://open.spotify.com/search/I%20Miss%20You%20Klymaxx">Find on Spotify</a>
+      </li>
+      <li>
+        <h4>“At This Moment,” Billy Vera and the Beaters (1987), labeled 5</h4>
+        <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: At This Moment"></iframe> -->
+        <a href="https://open.spotify.com/search/At%20This%20Moment%20Billy%20Vera%20Beaters">Find on Spotify</a>
+      </li>
+    </ul>
+    <p class="note">Visitors not logged in to Spotify usually hear only a 30-second preview.</p>
+  </section>
+
+  <section id="titles">
+    <h2>Words in Song Titles</h2>
+    <p class="lead">[One-sentence takeaway about the most common title words.]</p>
+
+    <figure class="chart">
+      <div class="placeholder">Image coming soon: word cloud of song titles</div>
+      <!-- <img src="images/wordcloud-titles.png" alt="Word cloud of the most common words in 1980s song titles. [Name your biggest words here.]"> -->
+      <figcaption>Figure 12. Most common words in song titles. Size shows frequency only.</figcaption>
+    </figure>
+
+    <figure class="chart">
+      <div class="placeholder">Chart coming soon: top title words</div>
+      <!-- <iframe src="charts/chart-top-title-words.html" title="Bar chart of the 20 most common words in song titles" loading="lazy" width="100%" height="560"></iframe> -->
+      <figcaption>Figure 13. The 20 most common title words, with exact counts.</figcaption>
+    </figure>
+    <p>[Discussion: dominant words and themes, which words you removed (such as "remix"), and the limits of
+       titles as evidence of lyrical themes.]</p>
+  </section>
+
+  <section id="conclusion">
+    <h2>Conclusion</h2>
+    <p>[Pull the findings together: what the charts show as a set, what surprised you, the limitations,
+       and what you would study next.]</p>
+  </section>
+
+  <section id="sources">
+    <h2>Sources and Tools</h2>
+    <ul>
+      <li><strong>Dataset:</strong> [Title, creator, platform, date accessed, link.]</li>
+      <li><strong>Audio features:</strong> Spotify Web API audio feature descriptions. [Add link and date accessed.]</li>
+      <li><strong>Tools:</strong> Python, pandas, Plotly, and Google Colab; hosted on Vercel.</li>
+      <li><strong>Readings:</strong> [Add any articles or books you cite.]</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Created by [Your Name] for [Professor’s name]’s [course name].</p>
+</footer>
 
 </body>
 </html>
