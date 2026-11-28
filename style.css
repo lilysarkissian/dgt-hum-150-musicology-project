@@ -1,0 +1,75 @@
+:root {
+  --bg: #fafafa; --fg: #222; --muted: #5a6272; --line: #ddd;
+  --panel: #fff; --link: #1a4f8b; --accent: #1a4f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181f; --fg: #e8ebf0; --muted: #9aa3b2; --line: #2c3340;
+    --panel: #1b2029; --link: #8cc0ff; --accent: #8cc0ff;
+  }
+}
+* { box-sizing: border-box; }
+body { font-family: Georgia, serif; line-height: 1.7; color: var(--fg); background: var(--bg); margin: 0; }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, iframe:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--panel); padding: .5rem 1rem; }
+.skip:focus { left: 0; z-index: 20; }
+
+header, main, footer { max-width: 860px; margin: 0 auto; padding: 1.25rem 1.5rem; }
+header { border-bottom: 2px solid var(--line); }
+.site-name { font-size: 1.6rem; font-weight: bold; margin: 0; }
+.site-name a { color: var(--fg); text-decoration: none; }
+.subtitle { color: var(--muted); margin: .1rem 0 1rem; }
+
+/* ---- menu with dropdowns ---- */
+.menu { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem;
+        font-family: system-ui, sans-serif; font-size: .95rem; }
+.menu a, .menu button { font: inherit; color: var(--link); background: none; border: 0; padding: .35rem 0; cursor: pointer; text-decoration: none; }
+.menu a:hover, .menu button:hover { text-decoration: underline; }
+.menu a[aria-current="page"], .menu .current-parent { color: var(--fg); font-weight: 600; border-bottom: 2px solid var(--accent); }
+.dropdown { position: relative; }
+.dropdown > ul { display: none; position: absolute; left: 0; top: 100%; z-index: 10; min-width: 13rem;
+                 list-style: none; margin: 0; padding: .4rem 0; background: var(--panel);
+                 border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+.dropdown.open > ul { display: block; }
+@media (hover: hover) { .dropdown:hover > ul { display: block; } }
+.dropdown > ul a { display: block; padding: .45rem 1rem; }
+.dropdown > ul a:hover { background: var(--bg); text-decoration: none; }
+.plainnav { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-family: system-ui, sans-serif; }
+@media (max-width: 560px) {
+  .dropdown > ul { position: static; box-shadow: none; margin-top: .25rem; }
+}
+
+main { padding-bottom: 2rem; }
+h1 { margin-top: .5rem; }
+h2 { border-bottom: 1px solid var(--line); padding-bottom: .3rem; margin-top: 2.5rem; }
+h3 { margin-top: 2rem; }
+.lead { font-size: 1.1rem; color: var(--muted); font-style: italic; }
+.note { font-size: .9rem; color: var(--muted); }
+.callout { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+           padding: .75rem 1.25rem; border-radius: 6px; }
+.callout ol { margin: .5rem 0; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+        padding: 1rem; text-decoration: none; color: var(--fg); }
+.card:hover { border-color: var(--accent); }
+.card strong { display: block; color: var(--link); font-family: system-ui, sans-serif; }
+.card span { font-size: .92rem; color: var(--muted); }
+
+figure.chart { margin: 2rem 0; }
+figure.chart iframe { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+figure.chart img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption { font-size: .9rem; color: var(--muted); text-align: center; margin-top: .5rem; }
+.placeholder { border: 2px dashed var(--line); border-radius: 8px; background: var(--panel); color: var(--muted);
+               font-family: system-ui, sans-serif; text-align: center; padding: 3rem 1rem; }
+
+ul.listen { list-style: none; padding: 0; }
+ul.listen li { margin-bottom: 1.5rem; }
+ul.listen h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+ul.listen iframe { border-radius: 12px; }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1rem;
+         border-top: 1px solid var(--line); font-family: system-ui, sans-serif; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+@media (max-width: 560px) { header, main, footer { padding: 1rem; } .placeholder { padding: 2rem 1rem; } }
