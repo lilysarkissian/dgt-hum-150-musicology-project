@@ -137,3 +137,37 @@ footer { border-top: 3px double var(--line); color: var(--muted); font-size: .9r
 .glossary dt { font-family: system-ui, sans-serif; font-size: 1.35rem; font-weight: 800; letter-spacing: .01em;
                color: var(--fg); margin: 0 0 .3rem; line-height: 1.25; }
 .glossary dd { margin: 0; font-family: Georgia, serif; font-size: .92rem; line-height: 1.55; color: var(--muted); }
+
+/* ====== Left-hand sleeve wall (wide screens only) ====== */
+.sleeve-rail { display: none; }
+@media (min-width: 1280px) {
+  .sleeve-rail { display: flex; flex-direction: column; position: fixed; left: 1.5rem; top: 9.5rem; bottom: 1rem;
+                 width: min(220px, calc((100vw - 860px) / 2 - 3rem)); z-index: 1; }
+  .rail-label { font: 700 .7rem/1.3 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+                color: var(--muted); margin-bottom: .6rem; }
+  .rail-window { flex: 1; overflow: hidden;
+                 -webkit-mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
+                         mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent); }
+  .sleeve-set { display: flex; flex-direction: column; gap: 1.1rem; padding-bottom: 1.1rem; }
+  .sleeve { position: relative; width: 100%; aspect-ratio: 1; flex: none; overflow: hidden; border-radius: 3px;
+            transform: rotate(var(--tilt, 0deg)); box-shadow: 0 6px 14px rgba(0,0,0,.35);
+            background: radial-gradient(circle at 70% 30%, hsl(var(--h) var(--s) calc(var(--l) + 14%)),
+                        hsl(var(--h) var(--s) var(--l)) 60%, hsl(var(--h) var(--s) calc(var(--l) - 10%))); }
+  .sleeve img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sleeve-disc { position: absolute; right: -30%; top: -30%; width: 90%; aspect-ratio: 1; border-radius: 50%;
+                 background: var(--record); opacity: .9; }
+  .sleeve-year { position: absolute; left: .6rem; top: .35rem; font: 800 1.6rem/1.2 system-ui, sans-serif;
+                 color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  .sleeve-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.2rem .6rem .5rem; color: #fff;
+                 font-family: system-ui, sans-serif; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+  .sleeve-text strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+                        font-size: .85rem; line-height: 1.2; }
+  .sleeve-text em { display: block; font-style: normal; font-size: .72rem; opacity: .85; margin-top: .15rem;
+                    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@keyframes rail-scroll { to { transform: translateY(-50%); } }
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  .sleeve-track { animation: rail-scroll 80s linear infinite; }
+  .sleeve-rail:hover .sleeve-track { animation-play-state: paused; }
+}
+@media print { .sleeve-rail { display: none; } }
