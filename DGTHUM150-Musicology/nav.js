@@ -76,13 +76,14 @@
 })();
 
 
-// ---- Left-hand "sleeve wall" (desktop only; the CSS hides it on narrow screens) ----
-// One sleeve per year: the most popular song in the dataset. Color comes from the data:
-// hue = valence (blue = low, through violet and magenta to orange = high), saturation and lightness = energy.
+// ---- Sleeve walls on both sides of the page (wide screens only; the CSS hides them on narrow screens) ----
+// Left wall: the most popular song of each year in the dataset. Right wall: the runner-up.
+// Color comes from the data: hue = valence (blue = low, through violet and magenta to orange = high),
+// saturation and lightness = energy.
 // To use a real cover instead, put an image path in "image", e.g. "images/covers/babe.jpg",
 // and make sure you have the right to show it (and credit it on the Sources page).
 (function () {
-  var SLEEVES = [
+  var TOP = [
   {
     "year": 1980,
     "title": "Babe",
@@ -174,6 +175,98 @@
     "image": ""
   }
 ];
+  var RUNNER_UP = [
+  {
+    "year": 1980,
+    "title": "The Rose",
+    "artist": "Bette Midler",
+    "h": 260,
+    "s": 62,
+    "l": 38,
+    "image": ""
+  },
+  {
+    "year": 1981,
+    "title": "I Love You",
+    "artist": "Climax Blues Band",
+    "h": 305,
+    "s": 63,
+    "l": 38,
+    "image": ""
+  },
+  {
+    "year": 1982,
+    "title": "Trouble",
+    "artist": "Lindsey Buckingham",
+    "h": 345,
+    "s": 70,
+    "l": 40,
+    "image": ""
+  },
+  {
+    "year": 1983,
+    "title": "Every Breath You Take",
+    "artist": "The Police",
+    "h": 348,
+    "s": 56,
+    "l": 35,
+    "image": ""
+  },
+  {
+    "year": 1984,
+    "title": "Girls Just Want To Have Fun",
+    "artist": "Cyndi Lauper",
+    "h": 346,
+    "s": 68,
+    "l": 40,
+    "image": ""
+  },
+  {
+    "year": 1985,
+    "title": "Everybody Wants To Rule The World",
+    "artist": "Tears for Fears",
+    "h": 316,
+    "s": 68,
+    "l": 40,
+    "image": ""
+  },
+  {
+    "year": 1986,
+    "title": "Nasty",
+    "artist": "Janet Jackson",
+    "h": 312,
+    "s": 54,
+    "l": 35,
+    "image": ""
+  },
+  {
+    "year": 1987,
+    "title": "Livin’ On A Prayer",
+    "artist": "Bon Jovi",
+    "h": 357,
+    "s": 71,
+    "l": 41,
+    "image": ""
+  },
+  {
+    "year": 1988,
+    "title": "Sweet Child O’ Mine",
+    "artist": "Guns N’ Roses",
+    "h": 330,
+    "s": 73,
+    "l": 41,
+    "image": ""
+  },
+  {
+    "year": 1989,
+    "title": "Wild Thing",
+    "artist": "Tone Lōc",
+    "h": 291,
+    "s": 66,
+    "l": 39,
+    "image": ""
+  }
+];
 
   function sleeve(s, i) {
     var d = document.createElement("div");
@@ -196,22 +289,38 @@
     return d;
   }
 
-  var rail = document.createElement("aside");
-  rail.className = "sleeve-rail";
-  rail.setAttribute("aria-hidden", "true");   // decorative; the same information is in the charts
-  var label = document.createElement("div");
-  label.className = "rail-label";
-  label.textContent = "Most popular song of each year";
-  var win = document.createElement("div");
-  win.className = "rail-window";
-  var track = document.createElement("div");
-  track.className = "sleeve-track";
-  for (var copy = 0; copy < 2; copy++) {       // two identical sets make the scroll loop seamless
-    var set = document.createElement("div");
-    set.className = "sleeve-set";
-    SLEEVES.forEach(function (s, i) { set.appendChild(sleeve(s, i)); });
-    track.appendChild(set);
+  function wall(data, labelText, side) {
+    var rail = document.createElement("aside");
+    rail.className = "sleeve-rail rail-" + side;
+    rail.setAttribute("aria-hidden", "true");   // decorative; the same information is in the charts
+    var label = document.createElement("div");
+    label.className = "rail-label";
+    label.textContent = labelText;
+    var win = document.createElement("div");
+    win.className = "rail-window";
+    var track = document.createElement("div");
+    track.className = "sleeve-track";
+    for (var copy = 0; copy < 2; copy++) {      // two identical sets make the scroll loop seamless
+      var set = document.createElement("div");
+      set.className = "sleeve-set";
+      data.forEach(function (s, i) { set.appendChild(sleeve(s, i)); });
+      track.appendChild(set);
+    }
+    win.appendChild(track); rail.appendChild(label); rail.appendChild(win);
+    document.body.appendChild(rail);
+    return rail;
   }
-  win.appendChild(track); rail.appendChild(label); rail.appendChild(win);
-  document.body.appendChild(rail);
+
+  var rails = [wall(TOP, "Most popular song of each year", "left"),
+               wall(RUNNER_UP, "Runner-up song of each year", "right")];
+
+  // Keep the walls just below the header, and let them slide up as the header scrolls away
+  var header = document.querySelector("header");
+  function place() {
+    var t = header ? Math.max(16, header.getBoundingClientRect().bottom + 16) : 16;
+    rails.forEach(function (r) { r.style.top = t + "px"; });
+  }
+  place();
+  window.addEventListener("scroll", place, { passive: true });
+  window.addEventListener("resize", place);
 })();
