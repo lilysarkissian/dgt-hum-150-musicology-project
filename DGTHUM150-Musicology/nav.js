@@ -74,3 +74,144 @@
   });
   nav.appendChild(bar);
 })();
+
+
+// ---- Left-hand "sleeve wall" (desktop only; the CSS hides it on narrow screens) ----
+// One sleeve per year: the most popular song in the dataset. Color comes from the data:
+// hue = valence (blue = low, through violet and magenta to orange = high), saturation and lightness = energy.
+// To use a real cover instead, put an image path in "image", e.g. "images/covers/babe.jpg",
+// and make sure you have the right to show it (and credit it on the Sources page).
+(function () {
+  var SLEEVES = [
+  {
+    "year": 1980,
+    "title": "Babe",
+    "artist": "Styx",
+    "h": 356,
+    "s": 60,
+    "l": 37,
+    "image": ""
+  },
+  {
+    "year": 1981,
+    "title": "Together",
+    "artist": "Tierra",
+    "h": 332,
+    "s": 63,
+    "l": 38,
+    "image": ""
+  },
+  {
+    "year": 1982,
+    "title": "Do I Do",
+    "artist": "Stevie Wonder",
+    "h": 319,
+    "s": 65,
+    "l": 39,
+    "image": ""
+  },
+  {
+    "year": 1983,
+    "title": "My Love",
+    "artist": "Lionel Richie",
+    "h": 249,
+    "s": 51,
+    "l": 34,
+    "image": ""
+  },
+  {
+    "year": 1984,
+    "title": "Cruel Summer",
+    "artist": "Bananarama",
+    "h": 320,
+    "s": 65,
+    "l": 38,
+    "image": ""
+  },
+  {
+    "year": 1985,
+    "title": "Take On Me",
+    "artist": "a-ha",
+    "h": 10,
+    "s": 72,
+    "l": 41,
+    "image": ""
+  },
+  {
+    "year": 1986,
+    "title": "I’m Your Man",
+    "artist": "Wham!",
+    "h": 292,
+    "s": 50,
+    "l": 33,
+    "image": ""
+  },
+  {
+    "year": 1987,
+    "title": "Control",
+    "artist": "Janet Jackson",
+    "h": 269,
+    "s": 61,
+    "l": 37,
+    "image": ""
+  },
+  {
+    "year": 1988,
+    "title": "Red Red Wine",
+    "artist": "UB40",
+    "h": 343,
+    "s": 69,
+    "l": 40,
+    "image": ""
+  },
+  {
+    "year": 1989,
+    "title": "Stand",
+    "artist": "R.E.M.",
+    "h": 1,
+    "s": 68,
+    "l": 40,
+    "image": ""
+  }
+];
+
+  function sleeve(s, i) {
+    var d = document.createElement("div");
+    d.className = "sleeve";
+    d.style.setProperty("--h", s.h);
+    d.style.setProperty("--s", s.s + "%");
+    d.style.setProperty("--l", s.l + "%");
+    d.style.setProperty("--tilt", (i % 2 ? 1.5 : -1.5) + "deg");
+    if (s.image) {
+      var img = document.createElement("img");
+      img.src = s.image; img.alt = "Cover of " + s.title + " by " + s.artist; img.loading = "lazy";
+      d.appendChild(img);
+    } else {
+      d.innerHTML = '<span class="sleeve-disc"></span><span class="sleeve-year"></span>' +
+                    '<span class="sleeve-text"><strong></strong><em></em></span>';
+      d.querySelector(".sleeve-year").textContent = s.year;
+      d.querySelector("strong").textContent = s.title;
+      d.querySelector("em").textContent = s.artist;
+    }
+    return d;
+  }
+
+  var rail = document.createElement("aside");
+  rail.className = "sleeve-rail";
+  rail.setAttribute("aria-hidden", "true");   // decorative; the same information is in the charts
+  var label = document.createElement("div");
+  label.className = "rail-label";
+  label.textContent = "Most popular song of each year";
+  var win = document.createElement("div");
+  win.className = "rail-window";
+  var track = document.createElement("div");
+  track.className = "sleeve-track";
+  for (var copy = 0; copy < 2; copy++) {       // two identical sets make the scroll loop seamless
+    var set = document.createElement("div");
+    set.className = "sleeve-set";
+    SLEEVES.forEach(function (s, i) { set.appendChild(sleeve(s, i)); });
+    track.appendChild(set);
+  }
+  win.appendChild(track); rail.appendChild(label); rail.appendChild(win);
+  document.body.appendChild(rail);
+})();
