@@ -179,3 +179,19 @@ footer { border-top: 3px double var(--line); color: var(--muted); font-size: .9r
   .rail-right .sleeve-track { animation-direction: reverse; }
 }
 @media print { .sleeve-rail { display: none; } }
+
+/* ====== Song players (time signature anomalies) ====== */
+.songs { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.75rem 2rem; margin: 1.5rem 0; }
+.song h3 { font-size: 1.15rem; margin: 0; }
+.song .meta { margin: .1rem 0 .6rem; color: var(--muted); font-family: system-ui, sans-serif; font-size: .9rem; }
+.player iframe { display: block; width: 100%; border-radius: 12px; }
+.player-fallback { display: flex; align-items: center; gap: 1rem; min-height: 152px; padding: 1rem 1.25rem;
+                   background: #121212; color: #fff; border-radius: 12px; font-family: system-ui, sans-serif; }
+.pf-disc { flex: none; width: 96px; height: 96px; border-radius: 50%; background: var(--record); }
+.pf-text { flex: 1; min-width: 0; }
+.pf-text strong { display: block; font-size: 1.05rem; }
+.pf-text span { display: block; color: #b3b3b3; font-size: .9rem; }
+.player-fallback a { flex: none; background: var(--label); color: #16161a; text-decoration: none; font-weight: 700;
+                     padding: .55rem 1rem; border-radius: 999px; font-size: .9rem; }
+.player-fallback a:hover { filter: brightness(1.08); }
+@media (max-width: 480px) { .player-fallback { flex-wrap: wrap; } .songs { grid-template-columns: 1fr; } }

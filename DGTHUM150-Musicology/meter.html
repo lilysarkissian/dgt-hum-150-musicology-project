@@ -44,39 +44,40 @@
 <h2>Listening to the anomalies</h2>
 <p>Spotify labeled six songs as 1 or 5. Press play and count along: does each song feel like a steady
    four, or does something else happen? [Replace with what you hear.]</p>
-<ul class="listen">
-  <li>
-    <h3>“Brass in Pocket (I’m Special),” The Pretenders (1980), labeled 1</h3>
-    <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: Brass in Pocket (I’m Special)"></iframe> -->
-    <a href="https://open.spotify.com/search/Brass%20In%20Pocket%20Pretenders">Find on Spotify</a>
-  </li>
-  <li>
-    <h3>“Personally,” Karla Bonoff (1982), labeled 5</h3>
-    <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: Personally"></iframe> -->
-    <a href="https://open.spotify.com/search/Personally%20Karla%20Bonoff">Find on Spotify</a>
-  </li>
-  <li>
-    <h3>“Affair of the Heart,” Rick Springfield (1983), labeled 5</h3>
-    <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: Affair of the Heart"></iframe> -->
-    <a href="https://open.spotify.com/search/Affair%20Of%20The%20Heart%20Rick%20Springfield">Find on Spotify</a>
-  </li>
-  <li>
-    <h3>“Desert Moon,” Dennis DeYoung (1984), labeled 1</h3>
-    <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: Desert Moon"></iframe> -->
-    <a href="https://open.spotify.com/search/Desert%20Moon%20Dennis%20DeYoung">Find on Spotify</a>
-  </li>
-  <li>
-    <h3>“I Miss You,” Klymaxx (1986), labeled 5</h3>
-    <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: I Miss You"></iframe> -->
-    <a href="https://open.spotify.com/search/I%20Miss%20You%20Klymaxx">Find on Spotify</a>
-  </li>
-  <li>
-    <h3>“At This Moment,” Billy Vera and the Beaters (1987), labeled 5</h3>
-    <!-- <iframe src="https://open.spotify.com/embed/track/PASTE_ID_HERE" width="100%" height="152" style="border:0;" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player: At This Moment"></iframe> -->
-    <a href="https://open.spotify.com/search/At%20This%20Moment%20Billy%20Vera%20Beaters">Find on Spotify</a>
-  </li>
-</ul>
-<p class="note">Visitors not logged in to Spotify usually hear only a 30-second preview.</p>
+<div class="songs">
+  <div class="song">
+    <h3>“Brass in Pocket (I’m Special),” The Pretenders</h3>
+    <p class="meta">1980 · labeled 1 by Spotify</p>
+    <div class="player" data-key="brass" data-title="Brass in Pocket (I’m Special)" data-artist="The Pretenders" data-search="Brass%20In%20Pocket%20Pretenders"></div>
+  </div>
+  <div class="song">
+    <h3>“Personally,” Karla Bonoff</h3>
+    <p class="meta">1982 · labeled 5 by Spotify</p>
+    <div class="player" data-key="personally" data-title="Personally" data-artist="Karla Bonoff" data-search="Personally%20Karla%20Bonoff"></div>
+  </div>
+  <div class="song">
+    <h3>“Affair of the Heart,” Rick Springfield</h3>
+    <p class="meta">1983 · labeled 5 by Spotify</p>
+    <div class="player" data-key="affair" data-title="Affair of the Heart" data-artist="Rick Springfield" data-search="Affair%20Of%20The%20Heart%20Rick%20Springfield"></div>
+  </div>
+  <div class="song">
+    <h3>“Desert Moon,” Dennis DeYoung</h3>
+    <p class="meta">1984 · labeled 1 by Spotify</p>
+    <div class="player" data-key="desert" data-title="Desert Moon" data-artist="Dennis DeYoung" data-search="Desert%20Moon%20Dennis%20DeYoung"></div>
+  </div>
+  <div class="song">
+    <h3>“I Miss You,” Klymaxx</h3>
+    <p class="meta">1986 · labeled 5 by Spotify</p>
+    <div class="player" data-key="imiss" data-title="I Miss You" data-artist="Klymaxx" data-search="I%20Miss%20You%20Klymaxx"></div>
+  </div>
+  <div class="song">
+    <h3>“At This Moment,” Billy Vera and the Beaters</h3>
+    <p class="meta">1987 · labeled 5 by Spotify</p>
+    <div class="player" data-key="atthismoment" data-title="At This Moment" data-artist="Billy Vera and the Beaters" data-search="At%20This%20Moment%20Billy%20Vera%20Beaters"></div>
+  </div>
+</div>
+<p class="note">Players come from Spotify. Visitors who are logged in to Spotify usually hear the full song;
+   everyone else hears a short preview.</p>
 
 <nav class="pager" aria-label="Previous and next page"><a href="fingerprints.html">← Audio Fingerprints</a><a href="titles.html">Song Titles →</a></nav>
 </main>
@@ -85,5 +86,44 @@
   <p>Created by [Your Name] for [Professor’s name]’s [course name].</p>
 </footer>
 <script src="nav.js" defer></script>
+<script>
+// ---- SPOTIFY LINKS: paste each song's Spotify link between the quotes ----
+// In Spotify: click the three dots on a song, then Share, then Copy Song Link. The whole link works.
+// A song with empty quotes shows a "Find on Spotify" card instead of a player.
+var SPOTIFY = {
+  brass: "https://open.spotify.com/track/2WYqkPGRkbG5k3598vOUJY?si=3d324babd9504a9b",
+  personally: "https://open.spotify.com/track/2H9DaLWHXqS7eSmouctbrj?si=5e08df417f0e482a",
+  affair: "https://open.spotify.com/track/5lHI4Np4WTcR0pq19EweVN?si=609410834b624283",
+  desert: "https://open.spotify.com/track/3MzjEIe5pjA1gFgS95bkdN?si=02c2595c03944534",
+  imiss: "https://open.spotify.com/track/3d6UefBBvhqHxJLZdm8scF?si=bf5b75f417ae44dc",
+  atthismoment: "https://open.spotify.com/track/6LDRTOMCSx81hKXAk1LuHd?si=a3833870cae245f4"
+};
+(function () {
+  function trackId(v) {
+    v = (v || "").trim();
+    var m = /track[\/:]([A-Za-z0-9]{22})/.exec(v) || /^([A-Za-z0-9]{22})$/.exec(v);
+    return m ? m[1] : null;
+  }
+  document.querySelectorAll(".player").forEach(function (el) {
+    var id = trackId(SPOTIFY[el.dataset.key]);
+    if (id) {
+      var f = document.createElement("iframe");
+      f.src = "https://open.spotify.com/embed/track/" + id + "?utm_source=generator";
+      f.title = "Spotify player: " + el.dataset.title + " by " + el.dataset.artist;
+      f.width = "100%"; f.height = "152"; f.loading = "lazy"; f.style.border = "0";
+      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      el.appendChild(f);
+    } else {
+      el.innerHTML = '<div class="player-fallback"><span class="pf-disc"></span>' +
+                     '<div class="pf-text"><strong></strong><span></span></div><a></a></div>';
+      el.querySelector("strong").textContent = el.dataset.title;
+      el.querySelector(".pf-text span").textContent = el.dataset.artist;
+      var a = el.querySelector("a");
+      a.textContent = "Find on Spotify";
+      a.href = "https://open.spotify.com/search/" + el.dataset.search;
+    }
+  });
+})();
+</script>
 </body>
 </html>
