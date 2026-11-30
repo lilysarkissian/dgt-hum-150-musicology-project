@@ -311,8 +311,14 @@
     return rail;
   }
 
-  var rails = [wall(TOP, "Most popular song of each year", "left"),
-               wall(RUNNER_UP, "Runner-up song of each year", "right")];
+  // Left wall = 1980-84, right wall = 1985-89 (each year's top song and runner-up, in year order)
+  var ALL = TOP.concat(RUNNER_UP);
+  function half(from, to) {
+    return ALL.filter(function (d) { return d.year >= from && d.year <= to; })
+              .sort(function (a, b) { return a.year - b.year; });
+  }
+  var rails = [wall(half(1980, 1984), "Popular Songs from the Years 80-84", "left"),
+               wall(half(1985, 1989), "Popular Songs from the Years 85-89", "right")];
 
   // Keep the walls just below the header, and let them slide up as the header scrolls away
   var header = document.querySelector("header");
