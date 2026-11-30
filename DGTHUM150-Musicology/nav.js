@@ -311,11 +311,12 @@
     return rail;
   }
 
-  // Left wall = 1980-84, right wall = 1985-89 (each year's top song and runner-up, in year order)
-  var ALL = TOP.concat(RUNNER_UP);
+  // Left wall = 1980-84, right wall = 1985-89 (top songs first, then runners-up)
+  // Order: one round of the top songs (e.g. 1980, 81, 82, 83, 84), then one round of the runners-up
   function half(from, to) {
-    return ALL.filter(function (d) { return d.year >= from && d.year <= to; })
-              .sort(function (a, b) { return a.year - b.year; });
+    function pick(list) { return list.filter(function (d) { return d.year >= from && d.year <= to; })
+                                     .sort(function (a, b) { return a.year - b.year; }); }
+    return pick(TOP).concat(pick(RUNNER_UP));
   }
   var rails = [wall(half(1980, 1984), "Popular Songs from the Years 80-84", "left"),
                wall(half(1985, 1989), "Popular Songs from the Years 85-89", "right")];
