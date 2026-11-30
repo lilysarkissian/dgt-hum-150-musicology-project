@@ -24,28 +24,47 @@
 </header>
 
 <main id="main">
-<h1>Audio Fingerprints</h1>
+<h1>How Dramatic Were the Shifts in Audio Features Throughout the Decade?</h1>
 
-<p class="lead">[One-sentence takeaway about the overall sound of the decade.]</p>
+<p>As time goes on, it is unreasonable to expect that certain musical features will always hold the same amount of relevance or priority within popular songs. But that's not to say that there can't be patterns or consistent preferences within the audience. The question is: did the overall sounds of these songs shift gradually as the decade progressed or did certain features spike unexpectedly?</p>
+
 <h2>The decade at a glance</h2>
+<section class="chart-block">
 <figure class="chart">
   <iframe src="charts/chart-radar-overall.html" title="Radar chart of the average audio fingerprint of 1980s songs" loading="lazy" width="100%" height="720"></iframe>
   <figcaption>Figure 7. The average audio fingerprint of 1980s songs.</figcaption>
 </figure>
+<p><strong>What it shows.</strong> This is a radar chart, which places each feature on its own spoke, like a wheel, and connects the values into one shape. The farther a point is from the center, the higher the average score, on a scale from 0 to 1. This chart combines all 998 songs into one “fingerprint” with six features: danceability, energy, valence (how positive or happy a song sounds), acousticness, liveness, and speechiness. The averages are about 0.63 for danceability, 0.63 for energy, 0.60 for valence, 0.25 for acousticness, 0.18 for liveness, and 0.06 for speechiness.</p>
+<p><strong>What it means.</strong> The shape is a baseline for the rest of the page. The typical song in this collection is fairly danceable, fairly energetic, and fairly upbeat, with a low amount of acoustic sound, little audience noise, and very little spoken content. That fits the picture of a decade shaped by synthesizers, drum machines, and polished studio production, where songs were built for dancing and radio. Speechiness is near the center because rap and spoken-word tracks were still rare on the charts. Keep in mind that these are averages, so they hide how much individual songs varied.</p>
+</section>
 
+<section class="chart-block">
 <figure class="chart">
   <iframe src="charts/chart-radar-early-late.html" title="Radar chart comparing 1980 to 1984 with 1985 to 1989" loading="lazy" width="100%" height="720"></iframe>
   <figcaption>Figure 8. Audio fingerprints of 1980–84 and 1985–89.</figcaption>
 </figure>
+<p><strong>What it shows.</strong> This is a radar chart with two overlapping shapes. One is the average fingerprint of songs from 1980 to 1984, and the other is the average for 1985 to 1989. Where the shapes pull apart, the sound changed between the two halves of the decade. The biggest gaps are acousticness, which fell from 0.27 to 0.22, energy, which rose from 0.62 to 0.65, and valence, which fell from 0.62 to 0.59. Danceability slipped from 0.63 to 0.62, and liveness and speechiness barely moved.</p>
+<p><strong>What it means.</strong> The two shapes sit very close together, which suggests that the sound of the decade shifted gradually rather than dramatically. The changes that do show up all point in a similar direction: songs became a little less acoustic and a little more energetic, which is associated with the growing role of synthesizers and electronic production. The late 1980s songs also sounded slightly less cheerful on average. These differences are small, so they should be read as trends, not as a clean break between two eras.</p>
+</section>
 
 <h2>Compare any two years or artists</h2>
 <p>Use the menus to choose two years or two of the top 15 artists and compare their audio fingerprints.</p>
+<section class="chart-block">
 <figure class="chart">
   <iframe src="charts/compare-fingerprints.html" title="Interactive comparison of audio fingerprints for two years or two artists" loading="lazy" width="100%" height="1000"></iframe>
   <figcaption>Figure 9. Interactive audio fingerprint comparison.</figcaption>
 </figure>
-
-<p>[Discussion: what stands out when you compare years or artists, and how large the differences are.]</p>
+<p><strong>What it shows.</strong> This is an interactive radar chart. Two menus let you choose any two years from 1980 to 1989, or switch to the artist view and choose two of the top 15 artists. The chart overlays their audio fingerprints, and a table underneath lists the exact values and the difference between them, along with the feature that differs the most. Using the year averages, these are the years where each feature peaked:</p>
+<ul>
+  <li><strong>Valence:</strong> 1983 (0.654)</li>
+  <li><strong>Acousticness:</strong> 1980 (0.324)</li>
+  <li><strong>Liveness:</strong> 1989 (0.206), narrowly ahead of 1984 (0.205)</li>
+  <li><strong>Energy:</strong> 1984 (0.678), narrowly ahead of 1985 (0.677)</li>
+  <li><strong>Danceability:</strong> 1983 (0.652), narrowly ahead of 1984 (0.647)</li>
+  <li><strong>Speechiness:</strong> 1980 (0.070), narrowly ahead of 1983 (0.067)</li>
+</ul>
+<p><strong>What it means.</strong> This tool answers the page’s question year by year, and the answer is mostly gradual change with one clear exception. Most features move only a few hundredths from one year to the next. Acousticness is different. It drops from 0.31 in 1982 to 0.19 in 1983, the largest single-year change of any feature, and it never returns to its 1980–82 level. That jump lines up with the peak in valence, danceability, and energy in 1983 and 1984, which suggests a fast move toward a brighter, more electronic and danceable sound in the middle of the decade. After that, valence slides to its lowest point in 1989 (0.55), the year liveness peaks. Differences between years are small overall, so compare the table values and not only the shapes, and remember that each year averages about 100 songs, so one unusual song can move a number.</p>
+</section>
 
 <nav class="pager" aria-label="Previous and next page"><a href="trends.html">← Trends by Year</a><a href="meter.html">Time Signatures →</a></nav>
 </main>
