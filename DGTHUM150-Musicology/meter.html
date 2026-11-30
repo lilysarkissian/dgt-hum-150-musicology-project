@@ -20,7 +20,7 @@
   <p class="site-name"><a href="index.html">Hits of the Eighties</a></p>
   <p class="subtitle">A digital musicology project · [Your Name] · [Course Name] · November 2026</p>
   <nav id="site-nav" aria-label="Main"></nav>
-  <noscript><ul class="plainnav"><li><a href="index.html">Home</a></li><li><a href="data.html">The Data</a></li><li><a href="artists.html">Artists</a></li><li><a href="trends.html">Trends by Year</a></li><li><a href="fingerprints.html">Audio Fingerprints</a></li><li><a href="meter.html">Time Signatures</a></li><li><a href="titles.html">Song Titles</a></li><li><a href="conclusion.html">Conclusion</a></li><li><a href="sources.html">Sources</a></li></ul></noscript>
+  <noscript><ul class="plainnav"><li><a href="index.html">Home</a></li><li><a href="data.html">The Data</a></li><li><a href="artists.html">Artists</a></li><li><a href="fingerprints.html">Audio Fingerprints</a></li><li><a href="meter.html">Time Signatures</a></li><li><a href="titles.html">Song Titles</a></li><li><a href="conclusion.html">Conclusion</a></li><li><a href="sources.html">Sources</a></li></ul></noscript>
 </header>
 
 <main id="main">
@@ -31,7 +31,7 @@
 <section class="chart-block">
 <figure class="chart">
   <iframe src="charts/chart-time-signatures-exceptions.html" title="Scatter plot of tempo and energy for every song, with songs not in 4/4 highlighted" loading="lazy" width="100%" height="560"></iframe>
-  <figcaption>Figure 10. Tempo and energy of every song, with the exceptions highlighted.</figcaption>
+  <figcaption>Figure 7. Tempo and energy of every song, with the exceptions highlighted.</figcaption>
 </figure>
 <p><strong>What it shows.</strong> This is a scatter plot, where each dot is one song. Dots further right have a faster tempo (in beats per minute), and higher dots have more energy. The 961 songs in 4/4 are small, faded teal dots in the background, and the 37 exceptions are large, outlined dots: red-orange for 3/4, gold for 5/4, and purple for the two songs labeled 1. Hovering over a dot shows the song title, artist, and year.</p>
 <p><strong>What it means.</strong> The 4/4 songs form a broad cloud across the chart, while the exceptions are scattered and do not form one tight cluster. The 3/4 songs tend to sit lower on energy, but their tempos are all over the place. Fifteen of the 31 are slower than 105 BPM, which fits the idea of a waltz-time ballad, yet nine run faster than 144 BPM, including “Control” and “Stuck on You.” Songs like these are ones many listeners would count in four, so some of the 3/4 labels are probably the algorithm’s mistake, not true waltz time. The 5/4 and 1 labels are even less certain, since there are only six of those songs and Spotify’s documentation describes its time signature values as an estimate.</p>
@@ -40,7 +40,7 @@
 <section class="chart-block">
 <figure class="chart">
   <iframe src="charts/chart-time-signatures-profile.html" title="Grouped bar chart comparing the average danceability, energy, valence, and acousticness of 3/4 songs and 4/4 songs" loading="lazy" width="100%" height="520"></iframe>
-  <figcaption>Figure 11. Average sound of 3/4 songs and 4/4 songs.</figcaption>
+  <figcaption>Figure 8. Average sound of 3/4 songs and 4/4 songs.</figcaption>
 </figure>
 <p><strong>What it shows.</strong> This is a grouped bar chart. For each of four features (danceability, energy, valence, and acousticness), there are two bars: the average for the 961 songs in 4/4 (teal) and for the 31 songs in 3/4 (red-orange). Every feature is scored from 0 to 1. The 3/4 songs average 0.50 in danceability, 0.46 in energy, and 0.40 in valence, compared with 0.63, 0.64, and 0.61 for the 4/4 songs. Their acousticness is 0.46, nearly double the 4/4 average of 0.24.</p>
 <p><strong>What it means.</strong> On average, songs labeled 3/4 sound quieter, more acoustic, less danceable, and less cheerful than the typical 4/4 hit. That matches the traditional role of three-beat measures in slower, more tender songs and ballads, while the dance-oriented sound of the decade, built on drum machines and steady four-beat pulses, lived almost entirely in 4/4. These are averages from a small group of 31 songs and an estimated label, so treat them as a pattern in this dataset, not a rule about how music works.</p>
