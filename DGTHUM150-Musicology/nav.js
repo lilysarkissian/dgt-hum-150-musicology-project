@@ -2,7 +2,7 @@
 (function () {
   var MENU = [
     { label: "Home", href: "index.html" },
-    { label: "Project", items: [["The Data", "data.html"], ["Sources", "sources.html"]] },
+    { label: "Project", items: [["The Data", "data.html"], ["Timeline", "timeline.html"], ["Sources", "sources.html"]] },
     { label: "Analysis", items: [
         ["Artists", "artists.html"],
         ["Trends by Year", "trends.html"],
