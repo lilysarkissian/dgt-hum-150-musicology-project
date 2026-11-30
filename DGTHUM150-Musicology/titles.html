@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Words in Song Titles | Hits of the Eighties</title>
+  <title>Song Titles | Hits of the Eighties</title>
   <meta name="description" content="A digital musicology project analyzing audio features of popular 1980s songs.">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,7 +24,7 @@
 </header>
 
 <main id="main">
-<h1>Words in Song Titles</h1>
+<h1>Are There Common Themes or Phrases Present in the Titles of Popular 80s Songs?</h1>
 
 <p>A song’s title is often the first thing a listener sees, and it has to say something memorable in just a few words. This page counts the words used across the song titles in the dataset to see which ideas the decade kept coming back to. Common filler words (such as “the,” “and,” and “you”) and labels like “remix” or “feat.” were removed before counting.</p>
 
@@ -44,6 +44,15 @@
 </figure>
 <p><strong>What it shows.</strong> This is a horizontal bar chart. Each bar is one word, and its length is the number of times that word appears across all of the song titles, with the most common words at the top. “Love” leads with 95 appearances. The next most common words are “heart” (23), “time” (22), “night” (20), and “girl” (19).</p>
 <p><strong>What it means.</strong> The gap between “love” and everything else is the main finding. “Love” appears about four times as often as the second most common word, and 100 of the 998 titles contain it, roughly one in ten. That makes love the clearest theme in the titles of these songs, and it was not limited to one part of the decade, since it shows up in every year from 1980 to 1989. Titles are only a few words long, so they are a limited clue to what songs are actually about. A title like “Love Somebody” tells you the subject, but not the story, and plenty of songs about love never use the word. These counts also depend on the words that were removed, so the exact numbers would change if a different list of filler words were used.</p>
+</section>
+
+<section class="chart-block">
+<figure class="chart">
+  <iframe src="charts/chart-love-by-year.html" title="Line chart of how many song titles include the word love in each year from 1980 to 1989" loading="lazy" width="100%" height="560"></iframe>
+  <figcaption>Figure 11. Number of song titles containing the word “love,” by year.</figcaption>
+</figure>
+<p><strong>What it shows.</strong> This is a line chart. Each point is one year from 1980 to 1989, and its height is the number of song titles that year containing the whole word “love,” with a line connecting the years so the ups and downs are easy to follow. Each year has about 100 songs, so a count of 10 is roughly 10% of that year’s titles. Hovering over a point shows the percentage and lists the titles. The highest points are 14 titles in 1980 and 14 in 1986, and the lowest is 6 in 1987. Across the decade, 100 of the 998 titles (10.0%) include the word.</p>
+<p><strong>What it means.</strong> “Love” does not belong to one moment in the decade. It appears in at least six titles every year, which suggests that love songs were a constant presence on the charts, whatever the sound was doing. The count does move, though. The line starts high in 1980 (14), falls to 7 by 1984, jumps back to 14 in 1986, and then drops sharply to 6 in 1987. That pattern is worth noting, but the differences are only a few songs per year, so they should be read as small swings and not as a clear trend. The chart counts only the exact word “love,” so titles with “lover” or “lovin’” are not included, and, as before, a title is only a limited clue to what a song is actually about.</p>
 </section>
 
 <nav class="pager" aria-label="Previous and next page"><a href="meter.html">← Time Signatures</a><a href="conclusion.html">Conclusion →</a></nav>
