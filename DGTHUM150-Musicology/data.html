@@ -20,8 +20,11 @@
 <main id="main">
 <h1>The Data</h1>
 
-<p>The dataset contains about 1,000 songs from 1980 to 1989, roughly 100 per year, described by 17 variables.
-   [Add: where the dataset came from, who compiled it, and how “classic” or “popular” was decided.]</p>
+<p>This project uses the dataset “1980s Classic Hits with Spotify Data,” created by thebumpkin and published on
+   <a href="https://www.kaggle.com/datasets/thebumpkin/1980s-classic-hits-with-spotify-data/data" target="_blank" rel="noopener">Kaggle</a>.
+   It contains 998 songs from 1980 to 1989, with 100 songs per year except for 1982 and 1988, which have 99 each.
+   Every song is described by 17 variables, including audio features that Spotify estimates algorithmically,
+   such as energy and danceability.</p>
 <h2>The variables</h2>
 <p>Each song is described by the variables below. The audio features (such as energy and danceability) are
    estimated by Spotify’s algorithms, not measured by hand.</p>
@@ -57,14 +60,15 @@
 <h2>Cleaning and counting choices</h2>
 <ul>
   <li>Artist names that differed only in capitalization or spelling (“&amp;” vs. “and”) were merged.</li>
-  <li>Songs listed in two different years are counted once per year unless stated otherwise.</li>
+  <li>Songs listed in two different years are counted once per year.</li>
   <li>Collaborations (two artists credited together) are counted as their own act.</li>
-  <li>[Add anything else you changed or removed.]</li>
 </ul>
 <h2>Limitations</h2>
-<p>Spotify’s audio features are estimates, not measurements, and the dataset reflects someone’s
-   selection of what counts as a 1980s “classic.” [Add your own caveats.]</p>
-
+<p>Since the audio features are estimated by Spotify’s algorithms, it is possible that there are errors or
+   inconsistencies within some of the values. It is also possible that some songs are labeled under inaccurate years
+   due to potential discrepancies between release dates and surges in popularity in later years. In addition,
+   the years 1982 and 1988 are both missing a single song, making their total 99 songs rather than 100, most likely
+   due to a lack of information from Spotify.</p>
 <nav class="pager" aria-label="Previous and next page"><a href="index.html">← Home</a><a href="artists.html">Artists →</a></nav>
 </main>
 
