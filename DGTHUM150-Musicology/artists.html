@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Who Appears Most Often? | Hits of the Eighties</title>
+  <title>Artists | Hits of the Eighties</title>
   <meta name="description" content="A digital musicology project analyzing audio features of popular 1980s songs.">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,26 +24,30 @@
 </header>
 
 <main id="main">
-<h1>Who Appears Most Often?</h1>
+<h1>Did 80s Listeners Prefer to Hear Fresh Voices or Did They Tend to Fall Back on Their Favorites?</h1>
 
-<p class="lead">[One-sentence takeaway, for example: “A few stars dominate, but most artists appear only once.”]</p>
+<p class="lead">Almost anyone who keeps up with music knows that every year has its “one-hit wonders” alongside its consistent stars. While the one-hit wonders are able to offer a unique sound or an interesting take on a beloved genre, the fan-favorites hold their ground by ensuring that they produce quality songs that hit the right spot their listeners yearn for, sometimes developing their own iconic sound. Preferences change based on who you ask, but how did most people feel about it in the 80s? Were they more open to newer artists or did they support a handful of regulars in the scene?</p>
+
 <figure class="chart">
-  <iframe src="charts/chart-top-artists.html" title="Bar chart of the 15 artists with the most songs in the dataset" loading="lazy" width="100%" height="560"></iframe>
-  <figcaption>Figure 1. The 15 artists with the most songs in the dataset.</figcaption>
+  <iframe src="charts/chart-artist-distribution.html" title="Vertical bar chart of how many artists appear once, twice, or many times in the dataset" loading="lazy" width="100%" height="450"></iframe>
+  <figcaption>Figure 1. How many artists appear once, twice, or many times.</figcaption>
 </figure>
+<p><strong>What it shows.</strong> This is a vertical bar chart. Each bar is a group of artists, sorted by how many songs they have in the dataset: one song, two songs, three to four, five to eight, or nine or more. The height of each bar is the number of artists in that group. Of the 469 artists in the dataset, 288 appear only once, 72 appear twice, 51 appear three or four times, 47 appear five to eight times, and just 11 appear nine or more times.</p>
+<p><strong>What it means.</strong> The tallest bar by far belongs to the one-song artists, who make up about 61% of all artists and account for 288 of the 998 songs. That suggests a steady stream of fresh voices reaching the charts every year. The bars shrink quickly after that, so staying on the list again and again was rare. Only 11 artists reached nine or more songs. Together, the chart points to a decade that made room for newcomers while a small group of artists kept returning.</p>
 
 <figure class="chart">
-  <iframe src="charts/chart-artist-distribution.html" title="Bar chart of how many artists appear once, twice, or many times" loading="lazy" width="100%" height="450"></iframe>
-  <figcaption>Figure 2. How many artists appear once, twice, or many times.</figcaption>
+  <iframe src="charts/chart-top-artists.html" title="Horizontal bar chart of the 15 artists with the most songs in the dataset" loading="lazy" width="100%" height="560"></iframe>
+  <figcaption>Figure 2. The 15 artists with the most songs in the dataset.</figcaption>
 </figure>
+<p><strong>What it shows.</strong> This is a horizontal bar chart. Each bar is one artist, and its length is the number of songs by that artist in the dataset, with the longest bars at the top. Madonna leads with 17 songs. Michael Jackson and Daryl Hall &amp; John Oates follow with 13 each, then Lionel Richie with 12 and Prince with 11. The rest of the top 15 have between 8 and 9 songs each.</p>
+<p><strong>What it means.</strong> These are the “fan-favorites” of the decade, the artists whom listeners kept coming back to year after year. Their lead is noticeable, but it is not overwhelming. Together, the top 15 artists account for 152 of the 998 songs, or about 15%. Many of them also built distinct sounds, from Madonna’s dance-pop to Prince’s funk-rock blend and the soft rock of Lionel Richie and Air Supply. So the favorites mattered, but they did not crowd out everyone else. Keep in mind that this chart counts how often an artist appears in this collection of songs. It does not measure sales or how successful an artist was.</p>
 
 <figure class="chart">
-  <iframe src="charts/chart-top-artists-by-year.html" title="Heatmap of songs per year for the top artists" loading="lazy" width="100%" height="560"></iframe>
+  <iframe src="charts/chart-top-artists-by-year.html" title="Heatmap of the number of songs per year for each of the top 15 artists" loading="lazy" width="100%" height="560"></iframe>
   <figcaption>Figure 3. Songs per year for the top artists.</figcaption>
 </figure>
-
-<p>[Discussion: who leads, what those artists have in common, and what the long tail of one-song artists
-   suggests. Say “appears most often,” not “was most successful.”]</p>
+<p><strong>What it shows.</strong> This is a heatmap, which is a grid where color shows size. Each row is one of the top 15 artists, each column is a year from 1980 to 1989, and the number in each square is how many of that artist’s songs appear that year. Darker squares mean more songs. The highest counts are Madonna’s five songs in 1985 and four songs each for Lionel Richie (1983 and 1984), Michael Jackson (1983), and Madonna (1987).</p>
+<p><strong>What it means.</strong> The heatmap shows that the favorites were not constant presences. Most of the top artists appear in only four to seven of the ten years, with runs of success that peak and fade. Air Supply appears only from 1980 to 1983, while Madonna does not appear until 1984. Prince is the most spread out, appearing in seven different years. The top 15 artists contribute 30 songs in 1984 but only 6 in 1989, which suggests the biggest names were most dominant in the middle of the decade. Listeners did support a handful of regulars, but those regulars rose and fell, and new names took their place.</p>
 
 <nav class="pager" aria-label="Previous and next page"><a href="data.html">← The Data</a><a href="trends.html">Trends by Year →</a></nav>
 </main>
